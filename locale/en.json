@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Classroom",
+    "description": "A shared interactive whiteboard classroom for any subject. Open the right sidebar (Ctrl+Alt+B), then choose 共学讲堂 on the Start page or under More tools. In a workspace containing study material, ask: “Read the workspace material and teach me with 共学讲堂; make me predict first.” The AI writes structured multi-page boards, quizzes, evidence and revisitable notes; the bundled DC motor course also has live experiment controls. Enabling adds a Chinese teaching protocol and ten tools to every conversation in this profile. Courses, learner notes and answers are saved locally in .dsh-classroom/studio.json in the current workspace, and classroom content becomes visible to the model configured in DSH when the AI reads it. The plugin makes no outbound network calls, has no telemetry or accounts, and serves its own local UI assets. Disable it to remove the protocol, tools and sidebar entry. The interface and classroom protocol are currently in Simplified Chinese. Live simulation is limited to the built-in DC motor course; other subjects use structured text, formulas, code, tables and steps.",
+    "detail": "docs/DETAIL.md"
+  }
+}

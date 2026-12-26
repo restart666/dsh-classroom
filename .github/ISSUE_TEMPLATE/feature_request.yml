@@ -1,0 +1,33 @@
+name: Feature request / 功能建议
+description: Suggest an improvement to the shared whiteboard classroom. / 提议改进共学体验。
+title: "[Feature] "
+labels: []
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Learning problem
+      description: What are you trying to learn or teach, and where does the current loop break down? / 你想学/教什么，目前在哪一步卡住？
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed experience
+      description: Describe what the learner and the AI would each do, and what should be visible or saved.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and alternatives
+      description: Is this specific to a subject's simulator, authoring, revisiting, accessibility, or another area? What workarounds exist?
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues and have not found the same request.
+          required: true
+        - label: This request contains no private notes, credentials or copyrighted course material.
+          required: true

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>共学讲堂</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-logo" src="icon.svg" alt="" width="38" height="38">
+        <div class="brand-copy">
+          <div class="brand-title"><span class="brand-lead" id="brandLead">共学讲堂</span><span id="brandAccent">多页白板</span></div>
+          <div class="brand-sub" id="brandSub">读你的资料 · 分页讲清一个概念 · 留下你的想法</div>
+        </div>
+      </div>
+      <button class="map-button" id="mapButton" type="button" aria-haspopup="dialog">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5 7.6 4l4.8 2 4.6-1.5v10L12.4 16l-4.8-2L3 15.5zM7.6 4v10M12.4 6v10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span>学习地图</span><b id="mapCount">0/15</b>
+      </button>
+    </header>
+    <nav class="page-nav" id="pageNav" aria-label="课堂页与浏览历史"></nav>
+    <nav class="stage-rail" id="stageRail" aria-label="学习路径"></nav>
+    <main class="workspace">
+      <section class="board-pane" aria-label="互动白板">
+        <div class="board-meta">
+          <div class="board-kicker" id="boardKicker">载入课堂中…</div>
+          <div class="board-live" id="boardLive"><i></i><span>连接中</span></div>
+        </div>
+        <div class="board-scroll" id="boardScroll">
+          <article class="board-paper" id="boardPaper" aria-live="polite"></article>
+          <div id="notesMount"></div>
+          <div id="quizMount"></div>
+        </div>
+        <form class="board-write" id="noteForm" autocomplete="off">
+          <div class="write-head">
+            <label for="noteInput"><span class="write-mark">✎</span>你的粉笔 <small>写在白板上，不是发给聊天框</small></label>
+            <span class="write-count" id="noteCounter">0/240</span>
+          </div>
+          <div class="write-row">
+            <textarea id="noteInput" rows="1" maxlength="240" placeholder="写下你的猜测、疑惑或反问…"></textarea>
+            <button type="submit" id="noteSend">写到白板</button>
+          </div>
+          <div class="write-foot">你的便签独立保留；AI 下轮回读时能看到 · Ctrl + Enter 发送</div>
+        </form>
+      </section>
+      <section class="lab-pane" id="labPane" aria-label="互动实验台">
+        <div class="lab-head">
+          <div class="lab-title"><i class="lab-led"></i><span>实验台</span><small>样机 M-01</small></div>
+          <div class="lab-hint">边调边看 · 实时计算</div>
+        </div>
+        <div class="lab-tabs" id="labTabs" role="tablist" aria-label="实验台模式">
+          <button type="button" role="tab" data-mode="motor"><span class="tab-glyph">⌁</span>电机剖面</button>
+          <button type="button" role="tab" data-mode="curve"><span class="tab-glyph">╱</span>稳态特性</button>
+          <button type="button" role="tab" data-mode="scope"><span class="tab-glyph">∿</span>动态响应</button>
+          <button type="button" role="tab" data-mode="select"><span class="tab-glyph">✓</span>选型体检</button>
+        </div>
+        <div class="lab-scroll" id="labScroll">
+          <div class="lab-body" id="labBody"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-layer" id="mapModal" hidden>
+      <div class="modal-backdrop" data-close-map></div>
+    <section class="map-panel" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+      <header class="map-head">
+        <div>
+          <div class="eyebrow">LEARNING ATLAS</div>
+          <h2 id="mapTitle">这堂课，你走到哪了？</h2>
+          <p>颜色不是成绩单，只是下一次复习的线索。</p>
+        </div>
+        <button type="button" class="icon-button" data-close-map aria-label="关闭学习地图">×</button>
+      </header>
+      <div class="map-legend">
+        <span><i class="dot untouched"></i>未探索</span>
+        <span><i class="dot seen"></i>已讲解</span>
+        <span><i class="dot practiced"></i>练过</span>
+        <span><i class="dot mastered"></i>已掌握</span>
+        <span><i class="dot review"></i>待复习</span>
+      </div>
+      <div class="map-content" id="mapContent"></div>
+      <footer class="map-foot">
+        <button type="button" class="ghost-danger" id="resetDemo">重置</button>
+        <button type="button" class="primary" data-close-map>回到课堂</button>
+      </footer>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# Installed dependencies and release artifacts
+node_modules/
+coverage/
+*.tgz
+*.log
+
+# Runtime classroom data and editor/OS files
+.dsh-classroom/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local test/patch scratch files
+._*
+*.tmp

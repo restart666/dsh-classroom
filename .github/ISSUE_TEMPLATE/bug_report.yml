@@ -1,0 +1,53 @@
+name: Bug report / 缺陷报告
+description: Report a reproducible problem with the plugin. / 报告可复现的问题。
+title: "[Bug] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve dsh-classroom. Remove personal notes, tokens and private paths from logs or screenshots. Security issues must use the repository's private vulnerability reporting channel, not a public issue.
+        请删去日志、截图里的私人便签、密钥和敏感路径；安全问题不要公开提交，请按 SECURITY.md 私下报告。
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: dsh
+    attributes:
+      label: DSH version and operating system
+      placeholder: "DSH 0.3.0-rc.3, Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal reproduction steps
+      description: Include the course type, which button/tool was used and what page/content state matters.
+      placeholder: |
+        1. Create a course with ...
+        2. Write page ...
+        3. Choose option ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Screenshots of the right sidebar are helpful; remove private material first.
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Optional logs, model used, whether the problem survives reopening the tab or restarting DSH.
