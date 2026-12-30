@@ -17,7 +17,7 @@ test('发布清单：公开包名、许可、DSH 兼容范围、运行入口与�
   assert.equal(pkg.type, 'module');
   assert.equal(pkg.dependencies, undefined, 'runtime must stay dependency-free');
   assert.equal(pkg.devDependencies, undefined);
-  assert.equal(pkg.engines.dsh, '^0.3.0-rc.3');
+  assert.equal(pkg.engines.dsh, '^0.4.0-rc.1');
   assert.equal(pkg.main, './index.js');
   assert.equal(pkg.exports['.'], './index.js');
   assert.equal(pkg.exports['./client'], './client.js');
@@ -126,7 +126,7 @@ test('GitHub 项目文档：首页双语、许可证、隐私、发布手册、C
   assert.match(ci, /npm test/);
   assert.match(ci, /npm pack --dry-run/);
   assert.match(ci, /permissions:\s*\n\s*contents: read/);
-  assert.ok(readText('CHANGELOG.md').includes('## [0.2.0]'));
+  assert.ok(readText('CHANGELOG.md').includes('## [0.2.1]'));
   assert.ok(readText('README.md').includes('[English](README.en.md)'));
   assert.ok(readText('README.en.md').includes('[简体中文](README.md)'));
 

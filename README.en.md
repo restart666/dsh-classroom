@@ -26,7 +26,9 @@ The classroom is not tied to one subject. The package ships with a complete inte
 
 ## Installation
 
-**Verified runtime:** DSH `0.3.0-rc.3`, running on its bundled Node 24. The manifest declares `engines.dsh: ^0.3.0-rc.3`. The Host provides `@deepseek-ai/dsh-tools`; there are no third-party runtime dependencies.
+**Verified runtime:** DSH `0.4.0-rc.1`, running on its bundled Node 24. The manifest declares `engines.dsh: ^0.4.0-rc.1`. The Host provides `@deepseek-ai/dsh-tools`; there are no third-party runtime dependencies. Version `0.2.1` fixes the version-range incompatibility with DSH `0.4.0-rc.1`: the sidebar whiteboard, the saved library and all AI tools were reloaded and checked in that release. Version `0.2.0` targets `0.3.0-rc.3` and cannot be used directly on `0.4`.
+
+> Upgrading: reinstall this directory in DSH. If the profile still records the old tarball, run `plugin_manager(action="remove_bundle", target="dsh-classroom")` and then `plugin_manager(action="install_bundle", target="<absolute path to this directory>")`; refresh the page and open **Start → 共学讲堂** in the right sidebar. Reinstalling the plugin never overwrites `.dsh-classroom/studio.json` in your workspace.
 
 ### From the GitHub repository
 
@@ -130,7 +132,7 @@ See [PRIVACY.md](PRIVACY.md) for details. Chinese is the current UI and classroo
 
 ## Boundaries and known limitations
 
-`0.2.0` is a verified initial public release, not a general-purpose AI teacher or a complete LMS. In particular it does **not** provide:
+`0.2.1` is the verified compatibility release for DSH 0.4 (same features as `0.2.0` plus the updated runtime declaration), not a general-purpose AI teacher or a complete LMS. In particular it does **not** provide:
 
 - automatic compilation of arbitrary PDFs into a course: AI reads and organizes the material; the plugin supplies authoring tools and the classroom;
 - live simulators for subjects other than the built-in DC motor course;

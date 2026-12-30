@@ -19,7 +19,7 @@ export const inject = ['tools'];
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROUTE = '/dsh-classroom';
-const VERSION = '0.2.0';
+const VERSION = '0.2.1';
 const POINTER = path.join(homedir(), '.dsh', 'classroom', 'last-workspace.txt');
 const DATA_DIR = '.dsh-classroom';
 const DATA_FILE = 'studio.json';

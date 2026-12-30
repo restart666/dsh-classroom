@@ -1,6 +1,6 @@
 {
   "name": "dsh-classroom",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "A multi-page, co-written interactive classroom for DeepSeek Harness: AI-taught whiteboard lessons, quizzes, learner notes and a learning atlas, plus a live DC-motor lab.",
   "license": "MIT",
   "author": "dsh-classroom contributors",
@@ -42,7 +42,7 @@
     "lru-cache"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.3"
+    "dsh": "^0.4.0-rc.1"
   },
   "scripts": {
     "test": "node --test test/*.test.mjs",

@@ -75,7 +75,7 @@ Browser client.js → iframe web/index.html + app.js + style.css + engine.js
 
 - `package.json` 的 `files` 是 npm 包白名单；`test/`、`.github/` 等开发与协作配置只随 GitHub 仓库发布，不进入运行时 tarball。说明仓库工作流与数据边界的文档随包提供，方便从 npm 阅读完整说明。
 - `exports` 包含 Host、Client、`locale/*.json`、`icon` 与清单。`dsh.bundle.patch` 指向 `cordis.patch.yml`；`dsh.client` 的 `inject` 声明同源右栏和槽位。模块 id `dsh-classroom` 必须与包名一致。
-- `engines.dsh: ^0.3.0-rc.3` 依据实际运行的 DSH 版本填写；升级 DSH 后需重新验证并调整范围，而不是盲目放宽。
+- `engines.dsh: ^0.4.0-rc.1` 依据实际运行的 DSH 版本填写；升级 DSH 后需重新验证并调整范围，而不是盲目放宽。
 - 新增 locale 时请同时修改 `exports`/`files` 与 `test/package.test.mjs` 的预期；详情文档必须存在且只含一行预览图。`docs/DETAIL.md` 为英文、`docs/DETAIL.zh.md` 为中文，均引用实际运行截图。
 - `lib/engine.js` 与 `web/engine.js` 如有改动需同步；测试检查字节一致性。
 
@@ -91,4 +91,4 @@ npm run check:pack
 - `studio.test.mjs`：通用书库、课程大纲、多页、修订、历史前进后退与分叉、坏输入、保存恢复。
 - `package.test.mjs`：发布元数据本地化、导出与打包白名单、详情图/图标、模块标识匹配、无旧内部标识/个人绝对路径、CI 配置。
 
-这些是快速的确定性单元测试，不是浏览器 E2E 测试装置。发布候选版的人工验收在 Windows + Node 24 + DSH 0.3.0-rc.3 的真实右栏中完成（多页白板/代码/表格、随堂题正误与解析回读、独立文字便签、历史回到那一页、地图跳转到页与概念、实验台调节）。后续改动 UI 时仍应重新手测；不同 DSH 版本的槽位/样式差异也需复验。
+这些是快速的确定性单元测试，不是浏览器 E2E 测试装置。`0.2.0` 的人工验收在 Windows + Node 24 + DSH 0.3.0-rc.3 的真实右栏中完成（多页白板/代码/表格、随堂题正误与解析回读、独立文字便签、历史回到那一页、地图跳转到页与概念、实验台调节）。DSH `0.4.0-rc.1` 的兼容验收另确认了 Host/Client 重新加载、右栏入口、原有课程与学习地图渲染、书库回读；新增的交互路径和样式仍应实测。后续改动 UI 时仍应重新手测；不同 DSH 版本的槽位/样式差异也需复验。
